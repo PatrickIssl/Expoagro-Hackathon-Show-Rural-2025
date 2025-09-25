@@ -1,0 +1,282 @@
+{
+	"info": {
+		"_postman_id": "random-uuid",
+		"name": "ExpoAgro API",
+		"description": "Coleção de endpoints da API ExpoAgro",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Autenticação",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"if (jsonData.token) {",
+									"    pm.collectionVariables.set(\"token\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"seu_usuario\",\n    \"password\": \"sua_senha\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/signin",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "signin"]
+						}
+					}
+				},
+				{
+					"name": "Registro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"novo_usuario\",\n    \"email\": \"usuario@email.com\",\n    \"password\": \"senha123\",\n    \"role\": [\"user\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/signup",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "signup"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Certificados",
+			"item": [
+				{
+					"name": "Listar Certificados",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/certificates?userId={{userId}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "certificates"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "{{userId}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Obter Certificado por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/certificates/{{certificateId}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "certificates", "{{certificateId}}"]
+						}
+					}
+				},
+				{
+					"name": "Criar Certificado",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"fileId\": 1,\n    \"type\": \"NR\",\n    \"nrType\": \"NR31\",\n    \"validFrom\": \"2024-03-06T00:00:00\",\n    \"validUntil\": \"2025-03-06T00:00:00\",\n    \"observations\": \"Observações do certificado\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/certificates",
+							"host": ["{{base_url}}"],
+							"path": ["api", "certificates"]
+						}
+					}
+				},
+				{
+					"name": "Atualizar Certificado",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"NR\",\n    \"nrType\": \"NR31\",\n    \"validFrom\": \"2024-03-06T00:00:00\",\n    \"validUntil\": \"2025-03-06T00:00:00\",\n    \"observations\": \"Observações atualizadas\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/certificates/{{certificateId}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "certificates", "{{certificateId}}"]
+						}
+					}
+				},
+				{
+					"name": "Deletar Certificado",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/certificates/{{certificateId}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "certificates", "{{certificateId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Advertências",
+			"item": [
+				{
+					"name": "Listar Advertências",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/advertencias?userId={{userId}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "advertencias"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "{{userId}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Obter Advertência por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/advertencias/{{advertenciaId}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "advertencias", "{{advertenciaId}}"]
+						}
+					}
+				},
+				{
+					"name": "Criar Advertência",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"motivo\": \"Motivo da advertência\",\n    \"descricao\": \"Descrição detalhada da advertência\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/advertencias",
+							"host": ["{{base_url}}"],
+							"path": ["api", "advertencias"]
+						}
+					}
+				},
+				{
+					"name": "Deletar Advertência",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/advertencias/{{advertenciaId}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "advertencias", "{{advertenciaId}}"]
+						}
+					}
+				}
+			]
+		}
+	]
+} 
